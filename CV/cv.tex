@@ -1,0 +1,292 @@
+% =====================================================================
+%  Curriculum Vitae — Colin Rüegg
+%  Build:  latexmk -pdf cv.tex      (or: pdflatex cv.tex, twice)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Page & fonts ---------------------------------------------
+\usepackage[a4paper,top=1.7cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining,tabular]{libertinus}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{fontawesome5}
+% Give the header icons a proper text mapping (a bullet). Without it the
+% icon glyphs have no Unicode equivalent, so PDF viewers (e.g. macOS Preview)
+% miscount characters and draw the hover boxes of detected e-mail
+% addresses and links in the wrong place.
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfglyphtounicode{map-marker-alt}{2022}
+\pdfglyphtounicode{envelope}{2022}
+\pdfglyphtounicode{globe}{2022}
+\pdfglyphtounicode{github}{2022}
+\pdfglyphtounicode{linkedin}{2022}
+\newcommand{\cvicon}[1]{\faIcon{#1}\,}
+
+% ---------- Layout helpers -------------------------------------------
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{28,64,112}   % dark academic blue
+\definecolor{muted}{RGB}{95,95,95}
+\newcommand{\cvdate}{November 2026}  % update when you edit the CV
+
+\hypersetup{
+  pdftitle={Curriculum Vitae -- Colin Rüegg},
+  pdfauthor={Colin Rüegg},
+  pdfsubject={Curriculum Vitae},
+  pdfkeywords={Computer Science, ETH Zurich, CV}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.04}
+\raggedbottom
+
+% Section headings: small caps, accent colour, thin rule underneath
+\titleformat{\section}
+  {\large\scshape\color{accent}}
+  {}{0pt}{}
+  [\vspace{-0.55ex}{\color{accent!55}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{2.3ex plus 0.5ex minus 0.3ex}{1.2ex}
+
+% Bullet lists inside entries
+\setlist[itemize]{label={\color{accent}\scriptsize$\blacktriangleright$},
+  leftmargin=1.35em, labelsep=0.5em, topsep=1.5pt, itemsep=0.6pt,
+  parsep=0pt, partopsep=0pt}
+
+% Footer: name left, page x/y right
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Colin Rüegg \,·\, Curriculum Vitae}
+\fancyfoot[R]{\footnotesize\color{muted}Updated \cvdate \,·\, \thepage\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize\color{muted}Colin Rüegg \,·\, Curriculum Vitae}%
+  \fancyfoot[R]{\footnotesize\color{muted}Updated \cvdate \,·\, \thepage\,/\,\pageref{LastPage}}}
+
+% ---------- CV commands ----------------------------------------------
+% \cventry{Title}{Dates}{Institution}{Location}
+\newcommand{\cventry}[4]{%
+  \par\addvspace{1.1ex}%
+  \noindent{\bfseries #1}\hfill{\small #2}\par
+  \if\relax\detokenize{#3#4}\relax\else
+  \noindent{\itshape #3}\hfill{\small\itshape\color{muted}#4}\par\fi}
+
+% \cvline{Label}{Content}  — label/value row (skills, coursework, ...)
+\newcolumntype{L}{>{\bfseries\raggedright\arraybackslash}p{3.9cm}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newenvironment{cvtable}
+  {\par\addvspace{0.4ex}\noindent\tabularx{\textwidth}{@{}L Y@{}}}
+  {\endtabularx\par}
+
+% \cvitem{Date}{Text} — compact dated one-liner (certificates, awards)
+\newcommand{\cvitem}[2]{%
+  \par\addvspace{0.5ex}\noindent
+  \makebox[2.6cm][l]{\small #1}%
+  \parbox[t]{\dimexpr\textwidth-2.6cm\relax}{#2}\par}
+
+\newcommand{\inprog}{\textsuperscript{\color{accent}$\dagger$}}
+\newcommand{\sep}{\enspace{\color{accent!70}\textbullet}\enspace}
+
+% =====================================================================
+\begin{document}
+
+% ---------- Header ---------------------------------------------------
+\begin{center}
+  {\fontsize{27}{30}\selectfont\scshape\color{accent} Colin Rüegg}\\[5pt]
+  {\large BSc Student in Computer Science \,·\, ETH Zurich}\\[7pt]
+  {\small
+    \cvicon{map-marker-alt}Kaltbrunn SG, Switzerland \quad
+    \cvicon{envelope}\href{mailto:info@colinrueegg.com}{info@colinrueegg.com}\\[2pt]
+    \cvicon{globe}\href{https://colinrueegg.com}{colinrueegg.com} \quad
+    \cvicon{github}\href{https://github.com/xcolx}{github.com/xcolx} \quad
+    \cvicon{linkedin}\href{https://www.linkedin.com/in/colinrueegg}{linkedin.com/in/colinrueegg}
+  }
+\end{center}
+\vspace{-1ex}
+
+% ---------- Research interests ---------------------------------------
+% TIP: tailor this paragraph to each research group you apply to.
+\section{Research Interests}
+Computer systems and architecture, networked and distributed systems, and
+systems security --- in particular, building robust and scalable systems on
+sound computational principles. Practical experience across the full stack,
+from FPGA-based hardware design and systems programming to operating
+self-hosted, security-hardened server infrastructure.
+
+% ---------- Education ------------------------------------------------
+\section{Education}
+
+\cventry{BSc in Computer Science}{Sep 2024 -- present}
+  {ETH Zurich (Swiss Federal Institute of Technology)}{Zurich, Switzerland}
+\begin{itemize}
+  \item Grade average: \textbf{5.28\,/\,6.00} across all graded courses to date;
+        first-year examination (Basisprüfung): \textbf{5.47\,/\,6.00}.
+  \item Currently in the 5th semester; Bachelor's thesis planned for 2027.
+\end{itemize}
+
+\vspace{0.4ex}
+{\small\itshape Selected coursework} {\footnotesize\color{muted}(\inprog\ in progress, Autumn 2026)}
+\begin{cvtable}
+  Systems \& Architecture &
+    Computer Systems\inprog, Compiler Design\inprog, Embedded Systems\inprog,
+    Systems Programming and Computer Architecture, Digital Design and Computer
+    Architecture, Parallel Programming, Computer Networks, Wireless Networking
+    and Mobile Computing \\[2pt]
+  Theory \& Mathematics &
+    Algorithms and Data Structures, Algorithms and Probability, Theoretical
+    Computer Science, Discrete Mathematics, Linear Algebra, Analysis I \& II,
+    Probability and Statistics, Numerical Methods for Computer Science \\[2pt]
+  Software \& Data &
+    Introduction to Programming, Formal Methods and Functional Programming,
+    Data Modelling and Databases, Fundamentals of Web Engineering,
+    Visual Computing\inprog, Hands-on Deep Learning \\[2pt]
+  Seminars \& Electives &
+    Seminar on Game Technology\inprog, Soccer Analytics, Controversies in Game Theory
+\end{cvtable}
+
+\cventry{Swiss Federal Matura (Gymnasiale Maturität)}{Aug 2019 -- Jul 2023}
+  {Kantonsschule Wattwil}{Wattwil, Switzerland}
+\begin{itemize}
+  \item Major: Physics and Applied Mathematics; supplementary subject: Computer Science;
+        elective: accounting.
+\end{itemize}
+
+% ---------- Teaching -------------------------------------------------
+\section{Teaching Experience}
+
+\cventry{Teaching Assistant --- Digital Design and Computer Architecture}{Spring 2026}
+  {Department of Computer Science, ETH Zurich}{Zurich, Switzerland}
+\begin{itemize}
+  \item Supervised hands-on lab sessions on hardware design with Verilog and FPGAs
+        for first-year computer science students.
+  \item Guided students from digital logic fundamentals to the course's final lab:
+        implementing a simple MIPS microprocessor on an FPGA.
+\end{itemize}
+
+% ---------- Projects -------------------------------------------------
+\section{Selected Projects}
+
+\cventry{Gym 2.0 --- Full-Stack, Offline-First Workout Tracking Platform}{May 2024 -- present}
+  {Independent project, open source \,·\,
+   \href{https://gym2.app}{gym2.app} \,·\,
+   \href{https://github.com/xcolx/Gym-2.0}{github.com/xcolx/Gym-2.0}}{Published on the App Store}
+\begin{itemize}
+  \item Designed, built, published and operate a free, ad-free workout tracker for iOS and
+        the web --- grown from a small SwiftUI prototype into a full software stack,
+        including a library of 200+ exercises with muscle highlighting and animations.
+  \item \textbf{Clients:} native iOS app (Swift, SwiftUI, SwiftData) and an offline-first
+        progressive web app (Next.js, React, Tailwind CSS, Dexie/IndexedDB); both work fully
+        offline and synchronise with the backend once connected.
+  \item \textbf{Backend:} REST API in Python/FastAPI on PostgreSQL with Flyway schema
+        migrations, rate limiting, scheduled maintenance jobs, an admin interface and
+        server-side image moderation; social features (friends, group chats) and an AI
+        training assistant backed by a locally hosted LLM.
+  \item \textbf{Operations:} containerised deployment (Docker) behind Cloudflare and Traefik,
+        CI running all test suites on every pull request, and nightly encrypted
+        off-site backups.
+\end{itemize}
+
+\cventry{Self-Hosted Server Infrastructure}{Mar 2026 -- present}
+  {Independent project \,·\,
+   \href{https://colinrueegg.com/self-hosting}{colinrueegg.com/self-hosting}}{Switzerland}
+\begin{itemize}
+  \item Built and operate a home server hosting production services (personal website,
+        Gym 2.0 backend, mail server, media server, local LLM inference with Ollama).
+  \item \textbf{Isolation:} Proxmox hypervisor with one minimal VM per service (Debian/Ubuntu),
+        so a compromised service is contained and any VM can be rebuilt from scratch.
+  \item \textbf{Infrastructure as code:} the entire configuration lives in a single Git
+        repository; every push is validated automatically and deployed by a CI runner
+        (GitHub Actions) on the affected VM --- no manual configuration apart from secrets.
+  \item \textbf{Security:} layered ingress via a separate edge machine, TLS termination at a
+        reverse proxy (Traefik, Let's Encrypt), intrusion detection (CrowdSec), single
+        sign-on (Authelia, LLDAP) in front of all protected services, and WireGuard VPN for
+        internal access; encrypted backups with restic.
+\end{itemize}
+
+\cventry{Meditree --- Collaborative Decision-Tree Editor}{Autumn 2025}
+  {Group project, Fundamentals of Web Engineering, ETH Zurich \,·\,
+   \href{https://meditree.colinrueegg.com}{meditree.colinrueegg.com}}{Team project}
+\begin{itemize}
+  \item Web application for creating, editing and simulating decision trees with real-time collaboration.
+\end{itemize}
+
+\par\addvspace{1.1ex}
+{\small\itshape Further projects:
+  \href{https://colinrueegg.com/projects}{colinrueegg.com/projects}}\par
+
+% ---------- Leadership / Service -------------------------------------
+\section{Leadership \& Service}
+
+\cventry{Group Leader (Sergeant) --- Swiss Armed Forces}{Jul 2023 -- May 2024}
+  {Air Force Signals Company 82 (Luftwaffennachrichtenkompanie 82)}{Dübendorf, Switzerland}
+\begin{itemize}
+  \item Completed recruit school and non-commissioned officer school; subsequently
+        led recruits as group leader through a full recruit school.
+  \item Leadership training certified by the Swiss Association for Leadership Training
+        (SVF-ASFC); responsibility for planning, instruction and decision-making under pressure.
+\end{itemize}
+
+% TODO: verify start date of the STV youth coach role (2024?).
+\cventry{Board Member (Treasurer) and Youth Coach}{2024 -- present}
+  {Turnverein STV Kaltbrunn (gymnastics and athletics club)}{Kaltbrunn, Switzerland}
+\begin{itemize}
+  \item Treasurer on the board of the Aktivriege since 2026, responsible for finances and budgeting.
+  \item Certified J+S leader; plans and leads a weekly athletics and fitness session for
+        children and teenagers together with two co-coaches.
+\end{itemize}
+
+\cventry{Assistant Tennis Coach}{Apr 2023 -- present}
+  {Tennisclub Gaster}{Kaltbrunn, Switzerland}
+\begin{itemize}
+  \item Teaching children and teenagers technique, rules and sportsmanship.
+\end{itemize}
+
+% ---------- Skills ---------------------------------------------------
+\section{Technical Skills}
+\begin{cvtable}
+  Programming &
+    \textit{Proficient:} Python, C, Java, SQL, Swift \\
+  & \textit{Familiar:} Verilog, Haskell, OCaml, TypeScript, x86 assembly \\[2pt]
+  Systems \& Ops &
+    Linux (Debian, Ubuntu), Proxmox, Docker / Docker Compose, Git, GitHub Actions,
+    CI/CD, Traefik, WireGuard, restic \\[2pt]
+  Web \& Mobile &
+    React, Next.js, Tailwind CSS, FastAPI, REST APIs, PostgreSQL,
+    SwiftUI, SwiftData, Xcode \\[2pt]
+  Hardware &
+    Digital design in Verilog, FPGA development
+\end{cvtable}
+
+% ---------- Certificates ---------------------------------------------
+\section{Certificates \& Courses}
+\cvitem{Apr 2024}{\textbf{Leadership module certificates}, Swiss Association for
+  Leadership Training (SVF-ASFC), earned during military service: team leadership,
+  presentation, oral communication, written communication, conflict management and
+  self-management, each at group/team level.}
+\cvitem{May 2024}{\textbf{J+S Leader, Gymnastics} (Jugend+Sport, Swiss Federal Office
+  of Sport), graubündenSPORT, Schiers and Filzbach}
+\cvitem{Jul 2022}{\textbf{General English Course, Advanced Level},
+  Wimbledon School of English, London, United Kingdom}
+
+% ---------- Languages ------------------------------------------------
+\section{Languages}
+\textbf{German} (native) \sep \textbf{English} (fluent, C1; language stay in London)
+\sep \textbf{French} (intermediate, B1)
+
+% ---------- Interests ------------------------------------------------
+\section{Interests}
+Strength training \sep traditional Swiss athletics (stone lifting, stone put, Schleuderball)
+\sep tennis \sep home-lab experiments
+
+
+\end{document}
